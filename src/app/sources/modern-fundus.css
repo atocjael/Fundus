@@ -1,0 +1,214 @@
+/* ==========================================================================
+   THEME GLOBAL & COULEURS (Style Médical Moderne)
+   ========================================================================== */
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F4F6F9; /* Fond gris-bleu très doux */
+    -fx-text-fill: #2C3E50;
+}
+
+/* ==========================================================================
+   ONGLETS (TabPane)
+   ========================================================================== */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-border-width: 1px;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 10px 18px;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3px 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #64748B;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+}
+
+.tab-pane .tab:hover .tab-label {
+    -fx-text-fill: #0284C7;
+}
+
+.tab-pane .tab:selected {
+    -fx-border-color: transparent transparent #0284C7 transparent;
+    -fx-border-width: 0 0 3px 0;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #0284C7;
+    -fx-font-weight: bold;
+}
+
+/* Supprimer le contour pointillé au focus sur l'onglet */
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* ==========================================================================
+   CARTES & TITRES DE SECTIONS (À appliquer sur vos VBox / GridPane)
+   ========================================================================== */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.04), 8, 0, 0, 2);
+}
+
+.section-title {
+    -fx-text-fill: #0284C7;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 6px 0;
+}
+
+/* ==========================================================================
+   BOUTONS (Primaire, Secondaire, Lien)
+   ========================================================================== */
+.button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #334155;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 16px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #94A3B8;
+}
+
+/* Bouton Principal : ex. "Finish" / "Générer" */
+.btn-primary {
+    -fx-background-color: #0284C7;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #0369A1;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #075985;
+}
+
+/* Bouton Secondaire : ex. "Save" */
+.btn-secondary {
+    -fx-background-color: #E0F2FE;
+    -fx-text-fill: #0369A1;
+    -fx-border-color: #BAE6FD;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #BAE6FD;
+}
+
+/* ==========================================================================
+   CHAMPS DE SAISIE (TextField, TextArea, Spinner)
+   ========================================================================== */
+.text-field, .text-area {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 10px;
+    -fx-text-fill: #1E293B;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #0284C7;
+    -fx-effect: dropshadow(three-pass-box, rgba(2, 132, 199, 0.15), 4, 0, 0, 0);
+}
+
+/* ==========================================================================
+   CASES À COCHER & BOUTONS RADIO (CheckBox & RadioButton)
+   ========================================================================== */
+.check-box, .radio-button {
+    -fx-text-fill: #334155;
+    -fx-padding: 3px 0;
+    -fx-cursor: hand;
+}
+
+.check-box .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #94A3B8;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #0284C7;
+    -fx-border-color: #0284C7;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+.radio-button .radio {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #94A3B8;
+    -fx-border-radius: 50%;
+}
+
+.radio-button:selected .radio {
+    -fx-border-color: #0284C7;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: #0284C7;
+}
+
+/* ==========================================================================
+   PANNEAU DE GAUCHE (TreeView - FUNDUS_PROTOCOLS)
+   ========================================================================== */
+.tree-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent #E2E8F0 transparent transparent;
+    -fx-border-width: 1px;
+    -fx-padding: 8px;
+}
+
+.tree-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #334155;
+    -fx-padding: 5px 6px;
+    -fx-background-radius: 6px;
+}
+
+.tree-cell:filled:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.tree-cell:filled:selected {
+    -fx-background-color: #E0F2FE;
+    -fx-text-fill: #0369A1;
+    -fx-font-weight: bold;
+}
+
+/* ==========================================================================
+   BARRE DU BAS (Footer) & MENU BAR
+   ========================================================================== */
+.menu-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+.footer-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0 transparent transparent transparent;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 16px;
+}

@@ -14,6 +14,7 @@ import app.tools.Tools;
 import app.view.AppHomeController;
 import app.view.ExamenConclusionController;
 import app.view.FundusController;
+import app.view.IndicationAdderController;
 import app.view.LoginScreenController;
 import app.view.MessageEphemereController;
 import app.view.UserAdderController;
@@ -28,6 +29,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
@@ -117,6 +119,10 @@ public class FundusMain extends Application {
 	        
 	        // Initialisation de la scène
 	        this.scenePrincipale = new Scene(this.panePrincipale);
+	        scenePrincipale.getStylesheets().add(
+	        	    FundusMain.class.getResource("sources/modern-fundus.css").toExternalForm()
+	        	);
+
 	        this.setLoginPane();
 	        
 	        // Configuration du contrôleur
@@ -371,6 +377,33 @@ public class FundusMain extends Application {
 	public String getIndicationsFilePath() {
 		return this.indicationPath;
 	}
+
+	public void showIndicationAdder() {
+	    FXMLLoader loader = new FXMLLoader(FundusMain.class.getResource("view/IndicationAdder.fxml"));
+
+	    try {
+	        VBox tPane = loader.load();
+	        Scene scene = new Scene(tPane);
+	        
+	        Stage stage = new Stage();
+	        stage.setScene(scene);
+	        stage.initOwner(this.stagePrincipale);
+	        stage.initModality(Modality.WINDOW_MODAL); // Blocks clicks on the main window until closed
+	        stage.setTitle("Owen Fundus - Add indications");
+
+	        IndicationAdderController controller = loader.getController();
+	        controller.setStage(stage);
+	        controller.setMain(this);
+
+	        stage.showAndWait();
+
+	        this.getFundusController().chargeIndication();
+
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
+	}
+
 
 
 }

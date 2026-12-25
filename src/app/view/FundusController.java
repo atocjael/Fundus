@@ -6,7 +6,6 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -14,8 +13,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.function.UnaryOperator;
-
-import javax.swing.JOptionPane;
 
 import org.controlsfx.control.CheckComboBox;
 
@@ -63,6 +60,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
@@ -336,7 +334,10 @@ public class FundusController {
     private RadioButton lattice;
 
     @FXML
-    private VBox discOtherSigns, retinaBox, vesselBox, pBox;
+    private VBox discOtherSigns, retinaBox;
+    
+    @FXML
+    private HBox vesselBox, pBox;
 
     @FXML
     private Tab macula;
@@ -371,9 +372,6 @@ public class FundusController {
     
     @FXML
     private StackPane generalPane;
-    
-    @FXML
-    private SplitPane onhSplitpane, maculaSplitpane;
     
     private BooleanProperty isPatientInfoSet= new SimpleBooleanProperty();
     
@@ -478,18 +476,17 @@ public class FundusController {
     	//this.fundusIndication.getItems().addAll(List.of("Exploration","Diabetes", "Arterial Hypertension", "Intracranial Hypertension", "BAV"));
     	//gerer l ajout d indication non enregistre jusque la
     	this.fundusIndication.getCheckModel().getCheckedItems().addListener((ListChangeListener<String>) change -> {
-			String add="Ajouter une indication";
+			String add="Add an indication";
 		    while (change.next()) {
 				if(change.wasAdded()) {
-					System.out.println(change.getAddedSubList());
+					
 					if(change.getAddedSubList().get(0).trim().equals(add)) {
-						System.out.println(change.getAddedSubList());
+						
 						fundusIndication.getCheckModel().clearChecks();
 						fundusIndication.hide();
-						String addIndication=JOptionPane.showInputDialog("Ajouter les indications séparées par des virgules :");
-						if(addIndication.trim() !=null && !addIndication.trim().isBlank()) {
-							this.addIndication(addIndication);
-						}
+						
+						this.main.showIndicationAdder();
+					
 					}
 				}
 		    }
@@ -584,16 +581,6 @@ public class FundusController {
     	     }
     	 }
     	 
-    	 Platform.runLater(() -> {
-	            if (this.onhSplitpane != null && this.maculaSplitpane!=null) {
-	                Node divider = onhSplitpane.lookup(".split-pane-divider");
-	                Node divider2= maculaSplitpane.lookup(".split-pane-divider");
-	                if (divider != null && divider2!=null) {
-	                    divider.setStyle("-fx-background-color: transparent;");
-	                    divider2.setStyle("-fx-background-color: transparent;");
-	                }
-	            }
-	        });
     }
     
     public void focusPatientName() {
@@ -643,6 +630,14 @@ public class FundusController {
     			Platform.runLater(()->{
     				removeIndicator("Patienyt info successfully registered");
     				this.isPatientInfoSet.set(true);
+    				String currentEye = pEye.getSelectionModel().getSelectedItem();
+    				if ("OD".equals(currentEye)) {
+    				    changeEyeBtn.setText("Eye: OD → Switch to OS");
+    				} else if ("OS".equals(currentEye)) {
+    				    changeEyeBtn.setText("Eye: OS → Switch to OD");
+    				} else {
+    				    changeEyeBtn.setText("Both Eyes (OU)");
+    				}
     	    		globTabs.getSelectionModel().select(onh);
     			});
     		});
@@ -1426,7 +1421,7 @@ public class FundusController {
     }
     
     public String getResultsFromGrid(GridPane gp){
-    	String[] orig= {"Microaneurysms", "Cotton Wool Spots", "Dot and Blot hemorrhage", "Flame-Shaped Hemorrhages", "Neovascularisation else where", "Boat-shaped/Preretinal hemorrhage", "Venous beading / looping", "IRMA", "Emboli", "Infectious / inflammatory lesions", "Choroid nevus"};
+    	String[] orig= {"Microaneurysms", "Cotton Wool Spots", "Dot and Blot hemorrhage", "Flame-Shaped Hemorrhages", "Neovascularisation elsewhere", "Boat-shaped/Preretinal hemorrhage", "Venous beading / looping", "IRMA", "Emboli", "Infectious / inflammatory lesions", "Choroid nevus"};
     	String[] trad= {"Microanévrismes", "Nodules cotonneux", "Hémorragies en taches et en points", "Hémorragies en flammes", "Néovascularisation ailleurs", "Hémorragie en bateau/prérétinienne", "Chapelet veineux / boucles veineuses", "AMIR", "Emboles", "Lésions infectieuses / inflammatoires", "Naevus choroïdien"};
     	
     	String res="";
@@ -1534,6 +1529,7 @@ public class FundusController {
         		tf.setText("");
         	}
     		
+    		changeEyeBtn.setText("Change Eye");
     		fundusIndication.getCheckModel().clearChecks();
     		fundusIndication.getCheckModel().check(0);
     	}
@@ -1775,7 +1771,7 @@ public class FundusController {
      
      public String chooseCheckPhoto(String checkText) {
     	 //retourne le nom de la photo correspondant au check double clique 
-    	 String[] checkS= {"Defects of RFNL", "Undermining of vessels", "Baring of vessels", "Nasal displacement", "Bayoneting sign", "Laminar dot sign", "Beta zone", "Alpha zone", "Disc hemorrhage", "ISNT Rule violation", "Notching", "Neovascularisation on the disc","Cystoid spaces", "Serous Retinal Detachment", "Pigment Epithelial Detachment", "Hard drusens", "Soft drusens", "Cuticular drusens", "Hard Exudates", "Geographic atrophy", "Pigment clumping", "Macular Nevus", "Subretinal Hemorrhage", "Full thickness macular hole", "Lamellar Hole", "Arterial narrowing", "Venous dilation", "Gunn sign", "Salus sign", "Bonnet sign", "Abnormal tortuosity", "Sheathing", "Pavingstone", "White-without-pressure", "Lattice", "Vitreoretinal tuft", "Retinoschisis", "Tear", "Atrophic hole", "Retinal detachment", "Peripheral neovascularization","Microaneurysms", "Cotton Wool Spots", "Dot and Blot hemorrhage", "Flame-Shaped Hemorrhages", "Neovascularisation else where", "Boat-shaped/Preretinal hemorrhage", "Venous beading / looping", "IRMA", "Emboli", "Infectious / inflammatory lesions", "Choroid nevus"};
+    	 String[] checkS= {"Defects of RFNL", "Undermining of vessels", "Baring of vessels", "Nasal displacement", "Bayoneting sign", "Laminar dot sign", "Beta zone", "Alpha zone", "Disc hemorrhage", "ISNT Rule violation", "Notching", "Neovascularisation on the disc","Cystoid spaces", "Serous Retinal Detachment", "Pigment Epithelial Detachment", "Hard drusens", "Soft drusens", "Cuticular drusens", "Hard Exudates", "Geographic atrophy", "Pigment clumping", "Macular Nevus", "Subretinal Hemorrhage", "Full thickness macular hole", "Lamellar Hole", "Arterial narrowing", "Venous dilation", "Gunn sign", "Salus sign", "Bonnet sign", "Abnormal tortuosity", "Sheathing", "Pavingstone", "White-without-pressure", "Lattice", "Vitreoretinal tuft", "Retinoschisis", "Tear", "Atrophic hole", "Retinal detachment", "Peripheral neovascularization","Microaneurysms", "Cotton Wool Spots", "Dot and Blot hemorrhage", "Flame-Shaped Hemorrhages", "Neovascularisation elsewhere", "Boat-shaped/Preretinal hemorrhage", "Venous beading / looping", "IRMA", "Emboli", "Infectious / inflammatory lesions", "Choroid nevus"};
     	 String[] checkP= {"rfnldefect","","baring","nasalshift","bayoneting","dotsign","alphabetazone","alphabetazone","dischemorrhage","","notching","discneovas","","serousdet","ped","harddrusen","softdrusen","cutdrusen","hardex","geoatrophy","pigclump","macnaevus","subrethem","ftmh","lamh","artnarrow","vendil","gunn","salus","","turtuo","sheathing","pavingstone", "wwop", "lattice","tuft","retinoschisis","tear","atrophichole","retdet","perneov","microa","cottonwool","dotblot","flamehem","perneov","preret","venloop","irma","emboli","inflamatori","naevus"};
     	 
     	 String photo="";
@@ -1787,26 +1783,49 @@ public class FundusController {
      }
      
      public void chargeIndication() {
-    	 Path path=Paths.get(main.getIndicationsFilePath());
-         
-         if (!Files.exists(path)) {
-      	   this.main.getLoginController().writeLoginError("Erreur: fichier d indiction est introuvqble");
-             return;
-         }
-         
-         try {
-			String indicationsString=Files.readString(path).trim();
-			
-			String[] indicationArray=indicationsString.split(",");
-			this.fundusIndication.getItems().clear();
-			this.fundusIndication.getItems().addAll(indicationArray);
+    	    Path path = Paths.get(main.getIndicationsFilePath());
 
-	    	fundusIndication.getCheckModel().check(0);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-     }
+    	    if (!Files.exists(path)) {
+    	        this.main.getLoginController().writeLoginError("Erreur : fichier d'indication introuvable");
+    	        return;
+    	    }
+
+    	    try {
+    	        String indicationsString = Files.readString(path).trim();
+
+    	        // Save currently checked items so user selections aren't lost on reload
+    	        List<String> previouslyChecked = new ArrayList<>(
+    	            this.fundusIndication.getCheckModel().getCheckedItems()
+    	        );
+
+    	        this.fundusIndication.getCheckModel().clearChecks();
+    	        this.fundusIndication.getItems().clear();
+
+    	        if (!indicationsString.isBlank()) {
+    	            List<String> cleanedItems = Arrays.stream(indicationsString.split(","))
+    	                    .map(String::trim)
+    	                    .filter(s -> !s.isEmpty())
+    	                    .toList();
+
+    	            this.fundusIndication.getItems().addAll(cleanedItems);
+    	        }
+
+    	        // Restore previous selections, or default to checking index 0 on initial load
+    	        if (!previouslyChecked.isEmpty()) {
+    	            for (String item : previouslyChecked) {
+    	                if (this.fundusIndication.getItems().contains(item)) {
+    	                    this.fundusIndication.getCheckModel().check(item);
+    	                }
+    	            }
+    	        } else if (!this.fundusIndication.getItems().isEmpty()) {
+    	            this.fundusIndication.getCheckModel().check(0);
+    	        }
+
+    	    } catch (IOException e) {
+    	        e.printStackTrace();
+    	    }
+    	}
+
      
      public void addIndication(String str) {
     	 Path path=Paths.get(main.getIndicationsFilePath());
@@ -1826,7 +1845,7 @@ public class FundusController {
 					}
 				}
 				
-				indicationsString+=","+toAdd+",Ajouter une indication";
+				indicationsString+=","+toAdd+",Add an indication";
 				
 				Files.writeString(path, indicationsString);
 				

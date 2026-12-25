@@ -26,12 +26,15 @@ public class Tools {
 	public static FundusMain main;
 	public static void createLoginFile() {
 	    // Définition du chemin du fichier sur le disque C:
-		Path path = Paths.get(System.getProperty("user.home"), "loginFile.txt");
+		Path path = Paths.get(System.getProperty("user.home"), "Fundus", "loginFile.txt");
 	    String loginData = "Test_Nom&Test_Prenom&test&1111/";
+	   
+	    
 	    main.setLoginFilePath(path.toString());
 	    // Vérifie si le fichier n'existe pas déjà
 	    if (!Files.exists(path)) {
 	        try {
+	        	 Files.createDirectories(path.getParent());
 	            // Crée le fichier vide
 	        	Files.writeString(path, loginData);
 	        	
@@ -47,8 +50,8 @@ public class Tools {
 	
 	public static void createIndicationsFile() {
 	    // Définition du chemin du fichier sur le disque C:
-		Path path = Paths.get(System.getProperty("user.home"), "fundusIndication.txt");
-	    String loginData = "Exploration, Diabetes, Arterial Hypertention, Intracranial hypertension, BAV, Bilan pre therapetique";
+		Path path = Paths.get(System.getProperty("user.home"), "Fundus/fundusIndication.txt");
+	    String loginData = "Exploration, Diabetes, Arterial Hypertention, Intracranial hypertension, BAV, Bilan pre therapetique, Ajouter une indication";
 	    main.setIndicationFilePath(path.toString());
 	    // Vérifie si le fichier n'existe pas déjà
 	    if (!Files.exists(path)) {
