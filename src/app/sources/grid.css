@@ -1,0 +1,19 @@
+.split-pane:horizontal > * > .split-pane-divider{
+	-fx-border-color: transparent -fx-box-border transparent #BBBBBB;
+	-fx-background-color: transparent, -fx-inner-border-horiontal;
+	-fx-background-insets: 0, 0 1 0 1;
+ }
+ 
+ .tab-pane .tab-header-area .tab-header-background {
+ 	-fx-background-color: transparent;
+ }
+
+ .tab-pane .tab-header-area{
+ 	-fx-padding: 0 0 0 0;
+ }
+ 
+ .tab-pane .tab-header-area .headers-region{
+ 	-fx-padding: 0 0 0 0;
+ 	-fx-margin: 0 0 0 0;
+ }
+ 

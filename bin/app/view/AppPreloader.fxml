@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Point3D?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.effect.BoxBlur?>
+<?import javafx.scene.effect.MotionBlur?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.QuadCurve?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.view.AppPreloaderController">
+   <children>
+      <Pane depthTest="DISABLE" prefHeight="400.0" prefWidth="564.0" style="-fx-background-color: #4485c2;" VBox.vgrow="ALWAYS">
+         <children>
+            <Circle fill="#c99c33" layoutX="300.0" layoutY="167.0" radius="110.0" stroke="#ffb01f" strokeLineCap="BUTT" strokeLineJoin="ROUND" strokeType="INSIDE">
+               <effect>
+                  <MotionBlur angle="93.18" />
+               </effect></Circle>
+            <Circle fill="#ffdf21" layoutX="260.0" layoutY="167.0" radius="20.0" stroke="#ffdf21" strokeType="INSIDE" />
+            <ProgressBar fx:id="progress" layoutY="395.0" prefHeight="5.0" prefWidth="600.0" progress="0.0" />
+            <Circle fill="#ffffff91" layoutX="260.0" layoutY="167.0" radius="8.0" stroke="#ffffff91" strokeType="INSIDE" strokeWidth="0.0" />
+            <QuadCurve controlX="-28.0" controlY="-103.66666412353516" endX="51.33332824707031" endY="-95.66667175292969" fill="#1f93ff00" layoutX="297.0" layoutY="186.0" startX="-36.333335876464844" startY="-19.666671752929688" stroke="#e80808" strokeType="INSIDE" strokeWidth="2.0" />
+            <QuadCurve controlX="-11.333335876464844" controlY="59.333343505859375" endX="74.0" endY="38.666656494140625" fill="#1f93ff00" layoutX="285.0" layoutY="203.0" startX="-21.333343505859375" startY="-32.666656494140625" stroke="#e80808" strokeType="INSIDE" strokeWidth="2.0" translateZ="1.0">
+               <rotationAxis>
+                  <Point3D y="1.0" />
+               </rotationAxis>
+            </QuadCurve>
+            <QuadCurve controlX="-44.333335876464844" controlY="-63.33332824707031" endX="-69.0" endY="-76.66667175292969" fill="#1f93ff00" layoutX="304.0" layoutY="179.0" startX="-44.0" startY="-12.0" stroke="#e80808" strokeType="INSIDE" strokeWidth="2.0" />
+            <QuadCurve controlX="-44.333335876464844" controlY="-34.666656494140625" endX="-81.33332824707031" endY="-28.0" fill="#1f93ff00" layoutX="303.0" layoutY="253.0" startX="-44.333335876464844" startY="-82.66667175292969" stroke="#e80808" strokeType="INSIDE" strokeWidth="2.0" />
+            <Line endX="85.0" fill="BLACK" layoutX="207.0" layoutY="334.0" startX="-100.0" stroke="#e80808" strokeMiterLimit="20.0" strokeWidth="20.0">
+               <effect>
+                  <BoxBlur />
+               </effect></Line>
+            <Label layoutX="325.0" layoutY="293.0" text="FUNDUS" textFill="WHITE" textOverrun="CENTER_ELLIPSIS">
+               <font>
+                  <Font name="System Bold" size="30.0" />
+               </font>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+            </Label>
+            <Label layoutX="325.0" layoutY="333.0" text="PROTOCOLS" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Line endX="8.0" endY="21.98785400390625" layoutX="335.0" layoutY="311.0" rotate="90.0" startX="-72.0" startY="21.98785400390625" stroke="WHITE" />
+            <Label layoutX="500.0" layoutY="20.0" prefHeight="17.0" prefWidth="95.0" text="LOADING  . . ." textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="8.0" />
+               </font>
+            </Label>
+            <Label layoutX="476.0" layoutY="373.0" text="The Owen's production" textFill="WHITE">
+               <font>
+                  <Font name="System Italic" size="9.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+   </children>
+</VBox>
