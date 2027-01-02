@@ -15,7 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-public class UserAdderController {
+public class ExaminerAdderController {
    @FXML
    private TextField userNom;
    @FXML

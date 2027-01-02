@@ -8,6 +8,11 @@
     -fx-text-fill: #2C3E50;
 }
 
+/* Garantit que tous les labels restent bien lisibles (surcharge Modena) */
+.label {
+    -fx-text-fill: #2C3E50;
+}
+
 /* ==========================================================================
    ONGLETS (TabPane)
    ========================================================================== */
@@ -45,13 +50,12 @@
     -fx-font-weight: bold;
 }
 
-/* Supprimer le contour pointillé au focus sur l'onglet */
 .tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
     -fx-border-color: transparent;
 }
 
 /* ==========================================================================
-   CARTES & TITRES DE SECTIONS (À appliquer sur vos VBox / GridPane)
+   CARTES & TITRES DE SECTIONS
    ========================================================================== */
 .card {
     -fx-background-color: #FFFFFF;
@@ -71,12 +75,14 @@
 }
 
 /* ==========================================================================
-   BOUTONS (Primaire, Secondaire, Lien)
+   BOUTONS (Standard, Primaire, Secondaire)
    ========================================================================== */
 .button {
     -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
     -fx-text-fill: #334155;
     -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
     -fx-border-radius: 6px;
     -fx-background-radius: 6px;
     -fx-padding: 7px 16px;
@@ -89,7 +95,10 @@
     -fx-border-color: #94A3B8;
 }
 
-/* Bouton Principal : ex. "Finish" / "Générer" */
+.button:pressed {
+    -fx-background-color: #F1F5F9;
+}
+
 .btn-primary {
     -fx-background-color: #0284C7;
     -fx-text-fill: #FFFFFF;
@@ -104,7 +113,6 @@
     -fx-background-color: #075985;
 }
 
-/* Bouton Secondaire : ex. "Save" */
 .btn-secondary {
     -fx-background-color: #E0F2FE;
     -fx-text-fill: #0369A1;
@@ -116,21 +124,111 @@
 }
 
 /* ==========================================================================
-   CHAMPS DE SAISIE (TextField, TextArea, Spinner)
+   CHAMPS DE SAISIE UNIFORMES (TextField, ComboBox, CheckComboBox - 34px)
    ========================================================================== */
-.text-field, .text-area {
+.text-field {
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-max-height: 34px;
     -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
     -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
     -fx-border-radius: 6px;
     -fx-background-radius: 6px;
-    -fx-padding: 6px 10px;
+    -fx-padding: 0 10px;
     -fx-text-fill: #1E293B;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.text-area {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 10px;
+    -fx-text-fill: #1E293B;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.text-field:hover, .text-area:hover {
+    -fx-border-color: #94A3B8;
 }
 
 .text-field:focused, .text-area:focused {
     -fx-border-color: #0284C7;
     -fx-effect: dropshadow(three-pass-box, rgba(2, 132, 199, 0.15), 4, 0, 0, 0);
 }
+
+/* ==========================================================================
+   COMBOBOX & CHECKCOMBOBOX (Bordure unique visible + alignement parfait)
+   ========================================================================== */
+.check-combo-box {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+/* Applique la bordure et le fond blanc sur le ComboBox */
+.combo-box,
+.combo-box-base,
+.check-combo-box > .combo-box {
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-max-height: 34px;
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 0 4px 0 6px;
+    -fx-cursor: hand;
+}
+
+/* Supprime uniquement la bordure du ComboBox IMBRIQUÉ à l'intérieur de CheckComboBox */
+.check-combo-box > .combo-box-base {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* Supprime la bordure/fond de la cellule interne et aligne le texte */
+.combo-box > .list-cell,
+.check-combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #1E293B;
+    -fx-padding: 0 4px;
+}
+
+.check-combo-box > .combo-box > .list-cell {
+    -fx-padding: 0 4px 0 0;
+}
+
+.combo-box:hover,
+.combo-box-base:hover,
+.check-combo-box > .combo-box:hover {
+    -fx-border-color: #94A3B8;
+    -fx-background-color: #F8FAFC;
+}
+
+.combo-box:focused,
+.combo-box:showing,
+.combo-box-base:focused,
+.combo-box-base:showing,
+.check-combo-box:focused > .combo-box,
+.check-combo-box > .combo-box:showing {
+    -fx-border-color: #0284C7;
+    -fx-effect: dropshadow(three-pass-box, rgba(2, 132, 199, 0.15), 4, 0, 0, 0);
+}
+
 
 /* ==========================================================================
    CASES À COCHER & BOUTONS RADIO (CheckBox & RadioButton)
@@ -143,9 +241,15 @@
 
 .check-box .box {
     -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
     -fx-border-color: #94A3B8;
+    -fx-border-width: 1.5px;
     -fx-border-radius: 4px;
     -fx-background-radius: 4px;
+}
+
+.check-box:hover .box {
+    -fx-border-color: #0284C7;
 }
 
 .check-box:selected .box {
@@ -159,8 +263,15 @@
 
 .radio-button .radio {
     -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
     -fx-border-color: #94A3B8;
+    -fx-border-width: 1.5px;
     -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+}
+
+.radio-button:hover .radio {
+    -fx-border-color: #0284C7;
 }
 
 .radio-button:selected .radio {
@@ -169,6 +280,46 @@
 
 .radio-button:selected .dot {
     -fx-background-color: #0284C7;
+}
+
+/* ==========================================================================
+   INFO-BULLES MODERNES (Tooltip)
+   ========================================================================== */
+.tooltip {
+    -fx-background-color: #1E293B; /* Ardoise foncée moderne */
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-text-fill: #F8FAFC;
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 2px;
+    -fx-padding: 10px 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.25), 12, 0, 0, 4);
+}
+
+/* ==========================================================================
+   SCROLLPANE & SPLITPANE (Propres et sans bordures parasites)
+   ========================================================================== */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: #E2E8F0;
+    -fx-padding: 0 1px;
 }
 
 /* ==========================================================================
@@ -212,3 +363,41 @@
     -fx-border-width: 1px;
     -fx-padding: 8px 16px;
 }
+
+
+/* ==========================================================================
+   BOÎTES DE DIALOGUE & ALERTES (Alert / DialogPane)
+   ========================================================================== */
+.modern-alert {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-padding: 12px;
+}
+
+.modern-alert > .content.label {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 13.5px;
+    -fx-line-spacing: 4px;
+    -fx-padding: 10px 16px 14px 16px;
+}
+
+.modern-alert:header .header-panel {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-border-width: 1px;
+}
+
+.modern-alert:header .header-panel .label {
+    -fx-text-fill: #0284C7;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.modern-alert > .button-bar > .container {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0 transparent transparent transparent;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 14px;
+}
+

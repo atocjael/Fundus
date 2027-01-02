@@ -25,6 +25,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public class ExamenConclusionController {
 	@FXML
@@ -57,6 +58,7 @@ public class ExamenConclusionController {
 	}
 	
 	public void initialize() {
+		
 		Node[] nodes= {conclusion, recommendation, examinateur, saveBtn};
 		Tools.addNavigation(nodes);
 		String[] diagnostics = {
@@ -131,6 +133,7 @@ public class ExamenConclusionController {
 				recommendation.setText(recomm);
 		    }
 		});
+		
 	}
 	
 	public void setExaminateur(String str) {
@@ -156,7 +159,7 @@ public class ExamenConclusionController {
 			fundus.loadFromFile(filename);
 			
 			
-			if(chosenFiles!=null & !chosenFiles.isEmpty()) {
+			if(chosenFiles!=null && !chosenFiles.isEmpty()) {
 				Section sec=fundus.getSections().get(0);
 				int cols=2;
 				int rows= (int)Math.ceil((double)chosenFiles.size()/cols);
@@ -213,6 +216,10 @@ public class ExamenConclusionController {
 		
 		String fileNames="";
 		int i=0;
+		
+		if(chosenFiles==null || chosenFiles.isEmpty()) {
+			return;
+		}
 		
 		for(File f: chosenFiles) {
 			fileNames+=(i==0)?f.getName():" , "+f.getName();

@@ -111,6 +111,7 @@ public class LoginScreenController {
                
         	   this.exMain.showFundusScreen();
                this.exMain.setPseudo(pseudoV);
+               this.exMain.getAppHomeController().isLogged.set(true);
                this.exMain.getAppHomeController().populateTreeView(exMain.getAppHomeController().getTreeView(), exMain.getCreancesPath());
         	   this.exMain.getAppHomeController().setLoginLabel("Log out");
         	

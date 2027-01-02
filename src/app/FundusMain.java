@@ -13,11 +13,12 @@ import com.spire.doc.FileFormat;
 import app.tools.Tools;
 import app.view.AppHomeController;
 import app.view.ExamenConclusionController;
+import app.view.ExaminerAdderController;
 import app.view.FundusController;
 import app.view.IndicationAdderController;
+import app.view.IndicationRemoverController;
 import app.view.LoginScreenController;
 import app.view.MessageEphemereController;
-import app.view.UserAdderController;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.application.Preloader.ProgressNotification;
@@ -32,6 +33,7 @@ import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public class FundusMain extends Application {
 
@@ -310,6 +312,8 @@ public class FundusMain extends Application {
 	        Stage stage = new Stage();
 	        stage.setScene(hScene);
 	        stage.initOwner(this.stagePrincipale);
+	        stage.initStyle(StageStyle.UNDECORATED);
+	        stage.initModality(Modality.WINDOW_MODAL);
 	        stage.setTitle("Owex-R - Conclusion et Recommendations");
 	        ExamenConclusionController controller= (ExamenConclusionController )loader.getController();
 	        
@@ -349,7 +353,7 @@ public class FundusMain extends Application {
 	
 	 public void showUserAdder() {
 	      FXMLLoader loader = new FXMLLoader();
-	      loader.setLocation(FundusMain.class.getResource("view/UserAdder.fxml"));
+	      loader.setLocation(FundusMain.class.getResource("view/ExaminerAdder.fxml"));
 
 	      try {
 	         VBox tPane = (VBox)loader.load();
@@ -357,7 +361,7 @@ public class FundusMain extends Application {
 	         Stage stage = new Stage();
 	         stage.setScene(timeScene);
 	         stage.initOwner(this.stagePrincipale);
-	         UserAdderController controller = (UserAdderController)loader.getController();
+	         ExaminerAdderController controller = (ExaminerAdderController)loader.getController();
 	         controller.setStage(stage);
 	         controller.setMain(this);
 	         
@@ -402,6 +406,34 @@ public class FundusMain extends Application {
 	    } catch (IOException e) {
 	        e.printStackTrace();
 	    }
+	}
+
+	public void showIndicationRemover() {
+		 FXMLLoader loader = new FXMLLoader(FundusMain.class.getResource("view/IndicationsRemover.fxml"));
+
+		    try {
+		        VBox tPane = loader.load();
+		        Scene scene = new Scene(tPane);
+		        
+		        Stage stage = new Stage();
+		        stage.setScene(scene);
+		        stage.initOwner(this.stagePrincipale);
+		        stage.initModality(Modality.WINDOW_MODAL); // Blocks clicks on the main window until closed
+		        stage.setTitle("Owen Fundus - Add indications");
+
+		        IndicationRemoverController controller = loader.getController();
+		        controller.setMain(this);
+		        controller.setStage(stage);
+		        
+
+		        stage.showAndWait();
+
+		        this.getFundusController().chargeIndication();
+
+		    } catch (IOException e) {
+		        e.printStackTrace();
+		    }
+		
 	}
 
 

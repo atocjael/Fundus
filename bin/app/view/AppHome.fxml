@@ -17,13 +17,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="stack" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.view.AppHomeController">
+<StackPane fx:id="stack" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.view.AppHomeController">
    <children>
       <VBox prefHeight="600.0" prefWidth="800.0">
          <children>
             <MenuBar>
               <menus>
-                  <Menu fx:id="users" mnemonicParsing="false" text="Users">
+                  <Menu fx:id="users" mnemonicParsing="false" text="Examinator">
                     <items>
                       <MenuItem mnemonicParsing="false" onAction="#showUserAdder" text="Add" />
                         <MenuItem mnemonicParsing="false" text="Delete" />
@@ -31,7 +31,8 @@
                   </Menu>
                 <Menu fx:id="fundus" mnemonicParsing="false" text="Fundus">
                   <items>
-                    <MenuItem mnemonicParsing="false" text="Add indication" />
+                    <MenuItem mnemonicParsing="false" onAction="#showIndicationAdder" text="Add indication" />
+                        <MenuItem mnemonicParsing="false" onAction="#showIndicationRemover" text="Remove indication" />
                   </items>
                 </Menu>
                 <Menu fx:id="help" mnemonicParsing="false" text="Help">

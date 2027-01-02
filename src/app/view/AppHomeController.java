@@ -203,6 +203,16 @@ public class AppHomeController {
 		this.main.showUserAdder();
 	}
 	
+	@FXML
+	public void showIndicationAdder() {
+		this.main.showIndicationAdder();
+	}
+	
+	@FXML
+	public void showIndicationRemover() {
+		this.main.showIndicationRemover();
+	}
+	
 	public void bindMenu() {
 		users.disableProperty().bind(isLogged.not());
 		fundus.disableProperty().bind(isLogged.not());
